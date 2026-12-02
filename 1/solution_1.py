@@ -18,6 +18,7 @@ def multiply_gizmos_contraptions_aparatuses(input):
         index = index + count
 
     sorted_keys = sorted(appearance_dict, key=appearance_dict.get)
+    #sorted_keys = sorted(appearance_dict, key=appearance_dict.get, reverse=True)
 
     key1 = int(sorted_keys[0])
     key2 = int(sorted_keys[1])
