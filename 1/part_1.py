@@ -1,9 +1,10 @@
 from pathlib import Path
+from shared import get_input
 
-puzzle_input = (Path(__file__).parent / "input_1.txt").read_text()
+puzzle_input = get_input(1, 2026)
 #puzzle_input = (Path(__file__).parent / "test_input_1.txt").read_text()
 
-def multiply_gizmos_contraptions_aparatuses(input):
+def multiply_gizmos_contraptions_aparatuses(input, reverse_sort):
     sorted_list = sorted(input.splitlines())
     appearance_dict = {}
 
@@ -17,8 +18,7 @@ def multiply_gizmos_contraptions_aparatuses(input):
 
         index = index + count
 
-    sorted_keys = sorted(appearance_dict, key=appearance_dict.get)
-    #sorted_keys = sorted(appearance_dict, key=appearance_dict.get, reverse=True)
+    sorted_keys = sorted(appearance_dict, key=appearance_dict.get, reverse=reverse_sort)
 
     key1 = int(sorted_keys[0])
     key2 = int(sorted_keys[1])
@@ -27,4 +27,4 @@ def multiply_gizmos_contraptions_aparatuses(input):
     #return sorted_keys
     return key1*key2*key3
 
-print(multiply_gizmos_contraptions_aparatuses(puzzle_input))
+print(multiply_gizmos_contraptions_aparatuses(puzzle_input, True))

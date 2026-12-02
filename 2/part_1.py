@@ -1,8 +1,6 @@
-from pathlib import Path
-from itertools import cycle
+from shared import get_input
 
-puzzle_input = (Path(__file__).parent / "input_2.txt").read_text()
-
+puzzle_input = get_input(2, 2026)
 
 def find_distance(program):
     pattern = ['r','o','y','g','b','v']
@@ -24,11 +22,3 @@ def find_distance(program):
     return total_distance_traveled
 
 print(find_distance(puzzle_input))
-
-def rearrange_program(program):
-    SORT_ORDER = {'r': 0, 'v': 1, 'b': 2, 'g':3, 'y': 4, 'o': 5}
-    program_list = list(program)
-    program_list.sort(key=lambda val: SORT_ORDER[val])
-    return program_list
-
-print(find_distance(rearrange_program(puzzle_input)))
